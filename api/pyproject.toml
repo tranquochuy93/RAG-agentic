@@ -1,0 +1,31 @@
+[project]
+name = "rag-agentic"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "elasticsearch-haystack>=8.0.0",
+    "fastapi>=0.168.4",
+    "haystack-ai>=3.6.0",
+    "uvicorn>=0.58.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC"]
+
+[tool.mypy]
+check_untyped_defs = true
+disallow_untyped_defs = true
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
